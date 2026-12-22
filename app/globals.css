@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-navy: #0b1f3a;
+  --color-navy-2: #17335a;
+  --color-ink: #14253f;
+  --color-soft: #52627a;
+  --color-line: #d3dce6;
+  --color-mist: #f1f5f9;
+  --color-emerald: #0b7a57;
+  --color-emerald-bright: #3ddba4;
+  --color-emerald-tint: #e2f4ec;
+  --color-amber: #8a5200;
+  --color-amber-tint: #fdf1dc;
+  --color-red: #a92a2a;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 1rem; line-height: 1.5; }
+  h1 { @apply text-3xl font-bold leading-tight tracking-tight text-navy text-balance; }
+  h2 { @apply text-xl font-bold leading-snug text-navy; }
+  h3 { @apply font-bold leading-snug text-navy; }
+  :focus-visible { outline: 3px solid var(--color-emerald); outline-offset: 2px; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md bg-emerald px-5 font-semibold text-white transition-colors hover:bg-[#096446] disabled:opacity-50; }
+  .btn-quiet { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-4 font-semibold text-navy transition-colors hover:border-navy disabled:opacity-50; }
+  .btn-danger { @apply inline-flex min-h-11 items-center justify-center rounded-md border border-red/40 bg-white px-4 font-semibold text-red hover:border-red; }
+  .field { @apply w-full rounded-md border border-[#8a99ad] bg-white px-3 py-2.5 text-ink; }
+  .label { @apply mb-1 block font-semibold text-navy; }
+  .hint { @apply text-sm text-soft; }
+  .link { @apply font-semibold text-emerald underline decoration-emerald/40 underline-offset-4 hover:decoration-emerald; }
+  .choice { @apply flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line px-3 has-checked:border-emerald has-checked:bg-emerald-tint has-checked:font-semibold; }
+  .choice input { accent-color: var(--color-emerald); }
+  .tag { @apply inline-block rounded-sm px-1.5 py-0.5 text-sm font-semibold; }
+}
