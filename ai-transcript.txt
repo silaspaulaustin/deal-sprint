@@ -1,0 +1,664 @@
+ ▐▛███▛█   Claude Code v2.1.354
+▝▜██████▀  Opus 5.6 with medium effort · Claude Pro
+ ▝▝   ▝▝   ~\Downloads\deal-sprint\deal-sprint
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> continue the development of this app and give me steps to host and deploy it  
+  too                                                                           
+
+● I'll start by looking at what's there.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The README lists what isn't built yet, so I'll read the source next, leaving
+  out the bulky demo-data folder.
+
+  Read 7 files, ran 4 shell commands (ctrl+o to expand)
+
+● The app passes its type check and all 20 tests, so I'm building the three
+  items left on the README's "Not built yet" list: forgot password, email
+  notifications, and terms and privacy pages with sign-up consent. I'm checking
+  the hosting details first. · summary
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Measuring folder sizes was the slow part and isn't essential, so I'll stop it
+  and run the other lookups separately, in parallel.
+
+  Read 1 file, listed 1 directory (ctrl+o to expand)
+
+● Web Search("Supabase database trigger pg_net net.http_post Vault
+            decrypted_secrets send email Resend")
+  ⎿  Did 1 search in 5s
+
+● Web Search("Vercel Hobby plan commercial use restriction fair use guidelines
+            pricing Pro")
+  ⎿  Did 1 search in 6s
+
+● Web Search("Supabase custom SMTP default email limit per hour redirect URLs
+            free project paused inactivity production checklist")
+  ⎿  Did 1 search in 5s
+
+● Next I'll stop that leftover command and write the features.
+
+● Stop Task
+  ⎿  du -sh node_modules .next .demo-data; ls .next; tail -124
+     tests/database.test.mjs; grep -n "recovery\|/recover"
+     node_modules/@supabase/auth-js/dist/main/GoTrueC… · stopped
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Now the checks, run in parallel: type check, tests, and a production build
+  pointed at a throwaway database address.
+
+  Made 1 scratchpad edit +73, ran 1 shell command (ctrl+o to expand)
+
+● Everything passes: type check, 21 of 21 tests, and the production build. Next
+  I'll drive the built app in a real browser (capped at 90 seconds) while I
+  update the README.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● All 20 browser checks pass. I'll look at the screenshots, and list what my
+  test build left in .next, since it points at a throwaway database.
+
+  Read 3 files, ran 1 shell command (ctrl+o to expand)
+
+● The pages look right. My test Chrome is still running, so I'll close that one
+  instance by its ID. I'll also remove my build output but keep .next/dev, which
+  was there before.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Chrome's details came back empty, so I'll check whether it has already exited,
+  and re-run the type check now that the build files are gone.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Deal Sprint now has the three things it most needed before real users, and
+  it's ready for you to host. All 21 rule tests pass, the production build
+  works, and all 20 checks in a real browser passed.
+
+  What I added
+
+  - Forgot password: people can reset it from an emailed link. In demo mode, the
+    link appears in the Command Prompt window instead.
+  - Email notifications: owners hear by email when an investor picks or messages
+    them. An unread conversation sends at most one email an hour. This stays
+    off until you do step 7.
+  - Terms and privacy pages: people must accept them to sign up. They are drafts
+    and say so on the page.
+  - Smaller changes: a friendly "page not found" screen, and a rewritten
+    deployment guide in README.md.
+
+  I tested against the demo database, so real email delivery and the new
+  database file haven't been tried on Supabase yet. Step 8 covers that.
+
+  How to put it online
+
+  The README has the exact commands and settings for each step.
+
+  1. Database: create a project at supabase.com. In its SQL Editor, run the five
+     files in supabase/migrations in order. If you already ran the first four,
+     run only 0005_emails.sql.
+  2. Your account: follow the rest of README Part 2 to connect the app on your
+     computer, sign up and make yourself administrator.
+  3. Legal details: fill in lib/legal.ts.
+  4. Code: push the project to a private GitHub repository.
+  5. Hosting: import the repository at vercel.com and add the settings listed in
+     the README. Never add SUPABASE_SECRET_KEY there.
+  6. Sign-in links: in Supabase, set the Site URL to your live address. Add
+     https://your-address/auth/callback and https://your-address/auth/reset as
+     redirect URLs.
+  7. Email: with a domain you own, set up Resend as Supabase's email sender. The
+     built-in one allows about 2 emails an hour
+     (https://supabase.com/docs/guides/auth/auth-smtp). Then run the three
+     README commands that turn on notifications.
+  8. Final check: on the live site, sign up, reset a password, approve a listing
+     and run a sprint.
+
+  Before you invite people
+
+  - Get legal advice: matching investors with businesses is regulated in many
+    countries. Have a lawyer check the service itself as well as the two pages.
+  - Plan for hosting costs: Vercel's free plan is for personal or non-commercial
+    use only (https://vercel.com/legal/terms), so a business needs a paid plan.
+  - Have enough listings: each investor needs 40 new ones a week for a full set.
+    With fewer, they see a smaller set.
+
+  Still not built are Stripe payments, AI matching, and letting people delete
+  their own account. I'd do account deletion next, because privacy laws often
+  require you to delete data on request.
+
+✻ Brewed for 10m 35s · done 7:57 PM
+
+> give me step 1 to 5 on how to connect supabase step by step                   
+
+● These five steps connect the app on your computer to a real Supabase database.
+  Button names in Supabase may differ slightly from what I've written.
+
+  Step 1: Create the project
+
+  1. Go to https://supabase.com, sign up, and click New project.
+  2. Name it deal-sprint and choose the region closest to your users.
+  3. Generate a database password and save it in a password manager.
+  4. Click Create new project and wait until it's ready, usually a few minutes.
+
+  Step 2: Create the tables
+
+  1. In the left menu, open SQL Editor and start a new query.
+  2. On your computer, open the supabase\migrations folder inside the project.
+  3. Open 0001_tables.sql in Notepad, copy everything, paste it into the editor
+     and click Run. You should see "Success".
+  4. Clear the editor and do the same with each of these, in this order:
+     - 0002_security.sql
+     - 0003_functions.sql
+     - 0004_storage_and_schedule.sql
+     - 0005_emails.sql
+
+  Run each file only once. If Supabase warns that a query is "destructive",
+  that's expected with these files, so you can confirm. If you get a red error,
+  stop and send me its text.
+
+  Step 3: Set the sign-in addresses
+
+  1. Open Authentication, then URL Configuration.
+  2. Set Site URL to http://localhost:3000.
+  3. Under Redirect URLs, add both of these and save:
+     - http://localhost:3000/auth/callback
+     - http://localhost:3000/auth/reset
+
+  Step 4: Add your keys to the app
+
+  1. Open Command Prompt in the project folder (the one containing package.json)
+     and run:
+  copy .env.example .env.local
+  notepad .env.local
+  2. Fill in these two lines, with no spaces around the =:
+  NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+     - URL: click Connect at the top of your Supabase project.
+     - Key: go to Settings > API Keys and copy the publishable key, not the
+       secret one.
+  3. Leave the other lines as they are, then save and close Notepad.
+
+  Step 5: Start the app and become administrator
+
+  1. If demo mode is running, press Ctrl+C in its window. Then run:
+  npm run dev
+  2. Open http://localhost:3000 and create an account. Use the same email 
+     address as your Supabase account, because the built-in email sender only
+     delivers to members of your Supabase team.
+  3. Open the confirmation email and click its link in the same browser.
+  4. Back in the SQL Editor, run this with your own email address:
+  update public.profiles set role = 'admin' where email = 'you@example.com';
+  5. Refresh the app. It's connected when you see the admin menu: Overview,
+     Listings, People and Activity log.
+
+  If something goes wrong, tell me the step number and the exact error message,
+  but don't paste your keys or passwords here.
+
+✻ Cogitated for 8s · done 7:59 PM
+
+※ recap: We're getting Deal Sprint ready to go live, and you're now connecting it to Supabase. Next, create the Supabase project and run the five database files in supabase/migrations in order; the full guide is in README.md. (turn off recaps in /config)
+
+> should i run supabase with run and enable rls                                 
+
+● Yes, click "Run and enable RLS". It's the safe choice, and it won't conflict
+  with anything in the app.
+
+  RLS (row-level security) makes the database check who is allowed to see each
+  row. Supabase shows this message because 0001_tables.sql creates the tables,
+  while the security is only switched on in the next file, 0002_security.sql.
+  Choosing "enable RLS" just locks the tables a little earlier.
+
+  You still need to run 0002_security.sql and the other files afterwards. RLS on
+  its own blocks everyone, and 0002 adds the rules that let the right people
+  in. Until then, the app won't work.
+
+  If you already clicked Run without RLS, that's fine too. Don't run 0001 again,
+  just carry on with 0002, which turns RLS on for every table.
+
+  To check at the end, run this after all five files:
+
+  select tablename, rowsecurity from pg_tables where schemaname = 'public' order
+  by tablename;
+
+  Every row should show true under rowsecurity.
+
+✻ Crunched for 6s · done 8:09 PM
+> the verification link stopped coming in after 2 tries                         
+
+● That's Supabase's limit, not a fault in the app: its built-in email sender
+  allows only about 2 emails an hour. You don't need to wait, because you can
+  confirm your account yourself.
+
+  First, try signing in at http://localhost:3000/login. If you clicked either of
+  the earlier links, your account may already be confirmed, even if the page
+  showed an error.
+
+  If it says to open the confirmation link first:
+
+  1. In Supabase, open SQL Editor and run this with your own email address:
+  update auth.users set email_confirmed_at = now()
+  where email = 'you@example.com' and email_confirmed_at is null;
+  2. In the same place, make yourself administrator:
+  update public.profiles set role = 'admin' where email = 'you@example.com';
+  3. Sign in with the password you chose. You should see the admin menu.
+
+  If you're not sure the account exists, look under Authentication > Users. If
+  your email isn't listed, sign up once more and then run the two commands.
+
+  To avoid this while testing, go to Authentication > Sign In / Providers > 
+  Email and turn off Confirm email. New accounts then work straight away with no
+  email. Turn it back on before real people join, or anyone could sign up with
+  someone else's address.
+
+  Password reset emails count towards the same limit. For the live site, the
+  lasting fix is to connect your own email sender, which is step 6 in Part 3 of
+  the README. You'll need a domain name for that.
+
+✻ Worked for 11s · done 8:41 PM
+
+※ recap: We're getting Deal Sprint live, currently connecting it to Supabase and getting past the email limit that blocked your verification link. Next, try signing in; if it's refused, run the confirm-account command I gave in Supabase's SQL Editor. (turn off recaps in /config)
+
+> step 5 worked what next?                                                      
+
+● Your app is now connected to a real database. Next, put it online.
+
+  Step 6: Quick test (5 minutes)
+
+  In a private browser window, sign up with a second email as Raise money, fill
+  in the company profile and save a draft listing. If that works, the database
+  is set up properly. If no confirmation email arrives, use the same SQL fix as
+  before.
+
+  Step 7: Put the code on GitHub
+
+  1. At https://github.com, create a new repository called deal-sprint. Set it
+     to Private and don't add a README or any other files.
+  2. Open a new Command Prompt in the project folder and run:
+  git init -b main
+  git add .
+  git status
+  3. Check the list: it must not include .env.local, .demo-data or node_modules.
+     .env.example is fine.
+  4. Then run these one at a time, with your own GitHub name:
+  git commit -m "Deal Sprint"
+  git remote add origin https://github.com/YOUR-NAME/deal-sprint.git
+  git push -u origin main
+     If Git asks who you are, run the two git config commands it shows, then
+     repeat the commit. A browser window may open so you can sign in to GitHub.
+
+  Step 8: Deploy on Vercel
+
+  1. Sign up at https://vercel.com with your GitHub account.
+  2. Choose Add New > Project and import deal-sprint.
+  3. Under Environment Variables, add:
+
+  ┌──────────────────────────────────────┬───────────────────────────────────┐
+  │                 Name                 │               Value               │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_URL             │ Same as in .env.local             │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY │ Same as in .env.local             │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SITE_URL                 │ https://deal-sprint.vercel.app    │
+  │                                      │ for now                           │
+  └──────────────────────────────────────┴───────────────────────────────────┘
+
+     Don't add SUPABASE_SECRET_KEY.
+  4. Click Deploy and copy the web address you get.
+  5. If it differs from the one you entered, correct NEXT_PUBLIC_SITE_URL in the
+     project's settings, then Redeploy. Don't put a / at the end.
+
+  Step 9: Tell Supabase the live address
+
+  In Authentication > URL Configuration:
+  1. Change Site URL to your live address.
+  2. Add these redirect URLs, and keep the localhost ones for testing:
+     - https://your-address/auth/callback
+     - https://your-address/auth/reset
+
+  Then sign in on the live site with your administrator account. If you see the
+  admin menu, it's live.
+
+  Don't invite real people yet. First you need to connect an email sender, turn
+  Confirm email back on if you switched it off, and complete the legal details.
+
+  I can do the Git part of step 7 on your computer, up to the push. You'd only
+  need to create the empty GitHub repository and send me its address.
+
+  Want me to set up Git in the project folder and make the first commit?
+
+✻ Sautéed for 13s · done 8:46 PM
+
+> it says email rate exceeded                                                   
+
+● You've hit the same limit of about 2 emails an hour. This time Supabase
+  refused the sign-up itself, so the account probably wasn't created, and the
+  SQL fix I suggested in step 6 won't help here.
+
+  Turn off email confirmation while you're testing:
+
+  1. In Supabase, open Authentication > Sign In / Providers.
+  2. Click Email, turn off Confirm email, and save.
+  3. Go back to the app and sign up again. You should be signed in straight
+     away, with no email sent.
+
+  Then carry on with step 6: choose Raise money, fill in the company profile and
+  save a draft listing.
+
+  If the message still appears, check that the setting was saved, then try once
+  more. Otherwise, wait an hour for the limit to reset. "Forgot password" still
+  sends an email, so it can show the same limit.
+
+  Before you invite real people:
+  1. Connect your own email sender. This is step 6 in Part 3 of the README, and
+     it needs a domain name. The limit then starts at 30 emails an hour, and you
+     can raise it under Authentication > Rate Limits.
+  2. Turn Confirm email back on. Otherwise, anyone can sign up with someone
+     else's address.
+
+  You can still do steps 7 to 9 now and add the email sender afterwards. Do you
+  already have a domain name? If so, tell me where you bought it and I'll walk
+  you through the email setup.
+
+✻ Cooked for 6s · done 8:54 PM
+
+※ recap: You're putting Deal Sprint online and testing sign-ups with Supabase. Next, turn off Confirm email in Supabase and sign up again. Waiting on you: whether I should set up Git, and whether you own a domain; deployment guide: README.md. (turn off recaps in /config)
+
+> in step 7 git push says remote repository not found                           
+
+● I'll check what address Git is using.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The address ends in deal-sprint. instead of deal-sprint.git. I'll correct that
+  and check whether GitHub finds the repository.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● It's fixed. The address was missing git at the end: it said deal-sprint.
+  instead of deal-sprint.git. I corrected it, and GitHub now finds your
+  repository. It's still empty, so your code hasn't been uploaded yet.
+
+  In the Command Prompt in your project folder, run:
+
+  git push -u origin main
+
+  If a GitHub sign-in window opens, sign in as silaspaulaustin. The push worked
+  if the last lines include main -> main.
+
+  Your commit is ready, and I checked that .env.local, .demo-data and
+  node_modules aren't in it, so your keys won't be uploaded.
+
+  Then refresh the repository page on GitHub. You should see your files, and a
+  Private label next to the repository name. If it says Public, change it under
+  Settings > General > Danger Zone > Change visibility.
+
+  After that, go on to step 8 and import deal-sprint in Vercel.
+
+✻ Brewed for 15s · done 9:10 PM
+
+> a browser window did'nt open asking me to sign up to github                   
+
+● That may be fine, since Git could already have your sign-in saved. I'll check
+  whether the upload went through.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● The upload worked, but GitHub also showed me the repository without any
+  sign-in, which means it's public. I'll check that no keys are in it.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Your code is on GitHub, so the push worked. No window opened because Git on
+  your computer already had your GitHub sign-in saved.
+
+  However, your repository is public, so anyone can see your code. I searched it
+  for keys and passwords and found none, so you don't need to change any keys.
+  To make it private:
+
+  1. Open https://github.com/silaspaulaustin/deal-sprint/settings
+  2. Scroll down to Danger Zone.
+  3. Next to Change repository visibility, click Change visibility, choose
+     private and confirm.
+
+  The repository page should then show a Private label next to the name.
+
+  Next is step 8, Vercel:
+
+  1. Go to https://vercel.com and choose Continue with GitHub.
+  2. Choose Add New > Project. If deal-sprint isn't listed, click the option to
+     adjust GitHub permissions and give Vercel access to that repository.
+  3. Click Import and leave the build settings alone.
+  4. Under Environment Variables, add these three:
+
+  ┌──────────────────────────────────────┬───────────────────────────────────┐
+  │                 Name                 │               Value               │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_URL             │ Copy from .env.local              │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY │ Copy from .env.local              │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SITE_URL                 │ https://deal-sprint.vercel.app    │
+  │                                      │ for now                           │
+  └──────────────────────────────────────┴───────────────────────────────────┘
+
+     Don't add SUPABASE_SECRET_KEY.
+  5. Click Deploy and wait a few minutes.
+
+  When it finishes, send me the web address Vercel gives you. It's safe to
+  share, and I'll tell you exactly what to enter in Supabase for step 9.
+
+✻ Crunched for 18s · done 9:14 PM
+
+※ recap: We're putting Deal Sprint online, and the code is now at https://github.com/silaspaulaustin/deal-sprint, which is still public. Next, make that repository private, then import it into Vercel and send me the web address it gives you.
+
+> vercel only gives me the import button and not the deploy                     
+
+● That's normal: the Deploy button is on the next page, after you click Import.
+
+  1. Click Import next to deal-sprint. A page called something like Configure 
+     Project or New Project opens.
+  2. Check that Framework Preset says Next.js, and leave Root Directory as it
+     is.
+  3. Open the Environment Variables section and add the three settings from my
+     last message. Type the name on the left and the value on the right, and
+     click Add More for each new one.
+  4. Scroll to the bottom and click Deploy.
+
+  If clicking Import doesn't open that page:
+
+  - You see a box asking for a Git repository URL: don't use that one. Go to
+    https://vercel.com/new and look for deal-sprint in the list under Import Git
+    Repository.
+  - deal-sprint isn't in the list: click Adjust GitHub App Permissions (or
+    Install), choose your GitHub account, give Vercel access to deal-sprint and
+    save. Then reload the page.
+  - It asks you to choose a team or plan: pick your own account. Hobby is fine
+    for testing, but you'll need Pro once this runs as a business.
+  - Nothing happens: refresh the page, or try Chrome or Edge with any ad blocker
+    turned off.
+
+  If you're still stuck, tell me what the page says after you click Import,
+  including any red text. If you send a screenshot, make sure your keys aren't
+  visible in it.
+
+✻ Churned for 5s · done 9:29 PM
+
+> i am on the deployment once you are ready,start deploying to see your         
+  progress here,and under it i see import a different git repository and browse 
+  template                                                                      
+
+● You're on the right page. That "Deployment" box only shows progress once the
+  deployment has started. The form with the Deploy button should be just above 
+  it, in a box called Configure Project. Ignore Import a different Git 
+  Repository and Browse Templates.
+
+  1. Scroll up to Configure Project. If you only see its title, click it to open
+     it.
+  2. Check that Framework Preset says Next.js.
+  3. Click Environment Variables to open that section, then add:
+
+  ┌──────────────────────────────────────┬───────────────────────────────────┐
+  │                 Name                 │               Value               │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_URL             │ Copy from .env.local              │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY │ Copy from .env.local              │
+  ├──────────────────────────────────────┼───────────────────────────────────┤
+  │ NEXT_PUBLIC_SITE_URL                 │ https://deal-sprint.vercel.app    │
+  │                                      │ for now                           │
+  └──────────────────────────────────────┴───────────────────────────────────┘
+
+  4. Click Deploy at the bottom of that box. The Deployment box below then
+     starts showing progress.
+
+  If you can't see the form or the button: zoom out with Ctrl and -, or make the
+  window full screen, because the layout changes on narrow windows. If it's
+  still missing, refresh the page, or go back to https://vercel.com/new and
+  click Import again.
+
+  If the Deploy button is grey: look for red text in the form. Usually a setting
+  has a name but no value, or the project name is already taken in your
+  account.
+
+  When it finishes, send me the web address and we'll do step 9.
+
+✻ Worked for 6s · done 9:37 PM
+
+※ recap: We're putting Deal Sprint online, and you're on Vercel's import page for the first deployment. Next, scroll up to Configure Project, add the three environment variables, click Deploy, then send me the web address.
+
+> deployed what next?                                                           
+
+● Your app is online. Next, connect Supabase to its live address.
+
+  Step 9: Connect the live address
+
+  1. In Vercel, open your project and copy the address under Domains, such as
+     https://deal-sprint-abc.vercel.app. Use that one, not the longer address
+     for a single deployment.
+  2. If it isn't exactly https://deal-sprint.vercel.app, go to Settings > 
+     Environment Variables and change NEXT_PUBLIC_SITE_URL to your address, with
+     no / at the end. Then open Deployments, click the ⋯ menu on the newest one
+     and choose Redeploy.
+  3. In Supabase, open Authentication > URL Configuration:
+     - Set Site URL to your live address.
+     - Add these two Redirect URLs, using your address, and keep the localhost
+       ones:
+  https://your-address/auth/callback
+  https://your-address/auth/reset
+
+  Step 10: Test the live site
+
+  1. Open your live address on your phone, or in a private window. If it asks
+     you to sign in to Vercel, you've probably copied the single-deployment
+     address.
+  2. Sign in with your administrator account. You should see the admin menu.
+  3. Sign in as your Raise money account. Finish a listing, upload a document
+     and send it for review.
+  4. Sign back in as administrator and approve it.
+  5. Create a Find deals account and start a sprint. Your approved listing
+     should appear.
+
+  Before you invite real people
+
+  - Email: buy a domain name if you don't have one, then connect Resend as your
+    email sender. This is step 6 in Part 3 of the README.
+  - Confirm email: turn it back on in Supabase once email works.
+  - Legal details: fill in lib/legal.ts and have a lawyer check the terms and
+    privacy pages.
+  - GitHub: make sure the repository now says Private.
+  - Vercel plan: move to Pro before you run this as a business.
+
+  Send me your live address and I'll check that the public pages load properly.
+  Also, do you already have a domain name? That decides how we set up email.
+
+✻ Worked for 7s · done 9:58 PM
+
+> how do i get the callback and the reset url in step 9                         
+
+● You don't need to find them anywhere: you make them by adding /auth/callback
+  and /auth/reset to the end of your live address. Those pages are already built
+  into your app.
+
+  1. Get your live address. In Vercel, open your project and copy the address
+     under Domains.
+  2. Add the endings. For example, if your address is
+     https://deal-sprint-abc.vercel.app, the two URLs are:
+  https://deal-sprint-abc.vercel.app/auth/callback
+  https://deal-sprint-abc.vercel.app/auth/reset
+     Replace deal-sprint-abc.vercel.app with your own address. Make sure each
+     one starts with https:// and has only one / before auth.
+  3. Add them in Supabase. Open Authentication > URL Configuration, click Add 
+     URL under Redirect URLs, paste in both and save.
+  4. Set the Site URL on the same page to your address with nothing after it,
+     such as https://deal-sprint-abc.vercel.app.
+
+  The first URL is where people land after confirming their email. The second is
+  where they land after clicking a password reset link. If you open either one
+  yourself, you'll see a message that the link has expired. That's normal,
+  because they only work from an email.
+
+  If you paste your live address here, I'll write out both URLs for you to copy.
+
+✻ Churned for 7s · done 10:04 PM
+
+※ recap: You're putting Deal Sprint online: it's deployed on Vercel and now needs linking to Supabase. Next, add your live address and its callback and reset URLs in Supabase's URL Configuration. Still open: your live address, and whether you own a domain.
+> how do you create a find a deal account and start a sprint                    
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● A "Find deals" account is an investor account. First, make sure at least one 
+  listing is approved, ideally three, because investors only see approved
+  listings and you need 3 picks to submit early.
+
+  Create the investor account
+
+  1. Open your live address in a private browser window, so you stay signed in
+     as administrator in the other one.
+  2. Click Join as an investor.
+  3. Leave Find deals selected, then enter a name, a password and an email you
+     haven't used on the app yet.
+  4. Tick the box to accept the terms and click Create account.
+  5. You'll land on Preferences. For this test, leave everything empty and click
+     Save preferences, so nothing gets filtered out.
+
+  If you see the email limit message, check that Confirm email is still off in
+  Supabase.
+
+  Start the sprint
+
+  1. Click Weekly sprint in the menu. It shows how many listings are ready.
+  2. Click Start the 10 minutes. The clock can't be paused.
+  3. Read the cards and click Pick this one on the ones you like, up to 3. Each
+     pick saves automatically.
+  4. With 3 picks, click Submit 3 picks and confirm. With fewer, wait for the
+     time to run out and they're submitted for you.
+  5. Click Open details on a pick to read the full listing. You can message its
+     owner once you've verified them: as administrator, open the listing and
+     click Mark owner as verified.
+
+  Each investor gets one sprint a week. To test again sooner, create another
+  investor account.
+
+  Want a full set of 40 to test with?
+
+  The project includes 46 invented practice listings, 44 of them already
+  approved. To add them:
+
+  1. In Supabase, go to Settings > API Keys and copy the secret key.
+  2. Paste it after SUPABASE_SECRET_KEY= in .env.local on your computer. Never
+     put it in Vercel or GitHub.
+  3. In the project folder, run npm run seed. It also creates demo accounts,
+     including an administrator, and prints their password, so keep that
+     private.
+
+  These listings will appear on your live site, marked "Demo". Run npm run 
+  seed:remove before you invite real people. It deletes the demo accounts and
+  all their listings.
+
+✻ Baked for 14s · done 10:14 PM
