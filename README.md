@@ -2,6 +2,8 @@
 
 40 opportunities a week. 10 minutes to screen them. 3 to look into.
 
+**Live app:** https://deal-sprint10.vercel.app
+
 Why it works this way: [decisions on one page](DECISIONS.md).
 
 ## Part 1: Try it on your computer
